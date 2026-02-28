@@ -1,3 +1,5 @@
+import sys
+
 def add(a, b):
     return a + b
 
@@ -18,38 +20,46 @@ def modulus(a, b):
 def power(a, b):
     return a ** b
 
-def calculator():
+def calculator(a, op, b):
     print("=============================")
     print("   Simple Python Calculator  ")
     print("=============================")
-    try:
-        a = float(input("Enter first number: "))
-        op = input("Enter operator (+, -, *, /, %, ^): ").strip()
-        b = float(input("Enter second number: "))
 
-        operations = {
-            "+": (add, "Addition"),
-            "-": (subtract, "Subtraction"),
-            "*": (multiply, "Multiplication"),
-            "/": (divide, "Division"),
-            "%": (modulus, "Modulus"),
-            "^": (power, "Power")
-        }
+    operations = {
+        "+": (add, "Addition"),
+        "-": (subtract, "Subtraction"),
+        "*": (multiply, "Multiplication"),
+        "/": (divide, "Division"),
+        "%": (modulus, "Modulus"),
+        "^": (power, "Power")
+    }
 
-        if op not in operations:
-            print("ERROR: Invalid operator!")
-            return
+    if op not in operations:
+        print("ERROR: Invalid operator!")
+        sys.exit(1)
 
-        func, operation_name = operations[op]
-        result = func(a, b)
+    func, operation_name = operations[op]
+    result = func(a, b)
 
-        print("-----------------------------")
-        print(f"Operation : {operation_name}")
-        print(f"Result    : {a} {op} {b} = {result:.2f}")
-        print("=============================")
-
-    except ValueError as e:
-        print(f"ERROR: {e}")
+    print("-----------------------------")
+    print(f"Operation : {operation_name}")
+    print(f"Result    : {a} {op} {b} = {result:.2f}")
+    print("=============================")
 
 if __name__ == "__main__":
-    calculator()
+    # ✅ If run by Jenkins - use command line arguments
+    if len(sys.argv) == 4:
+        a = float(sys.argv[1])
+        op = sys.argv[2]
+        b = float(sys.argv[3])
+        calculator(a, op, b)
+
+    # ✅ If run manually by you - use input()
+    else:
+        try:
+            a = float(input("Enter first number: "))
+            op = input("Enter operator (+, -, *, /, %, ^): ").strip()
+            b = float(input("Enter second number: "))
+            calculator(a, op, b)
+        except ValueError as e:
+            print(f"ERROR: {e}")
